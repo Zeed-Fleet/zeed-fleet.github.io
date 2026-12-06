@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Zeed Cost Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#101B4A;--card:#17296B;--ink:#FAF5EE;--mute:#B9C1E6;--line:#2A3C86;--navy:#17296B;--or:#FF7A30;--soft:#1F3585;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101B4A;--card:#17296B;--ink:#FAF5EE;--mute:#B9C1E6;--line:#2A3C86;--soft:#1F3585}}
+:root[data-theme="dark"]{--bg:#101B4A;--card:#17296B;--ink:#FAF5EE;--mute:#B9C1E6;--line:#2A3C86;--soft:#1F3585}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:560px;margin:0 auto;padding:16px 16px 40px;position:relative}
+.lw{display:block}.lc{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lw{display:block}:root:not([data-theme="light"]) .lc{display:none}}
+img.logo{height:34px;width:auto}
+#lg{position:absolute;top:18px;right:16px;font:inherit;font-size:13px;font-weight:700;padding:8px 12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink)}[dir=rtl] #lg{right:auto;left:16px}
+.eb{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or);margin-top:18px}[dir=rtl] .eb{letter-spacing:0;font-size:13px}
+h1{font-size:28px;line-height:1.1;letter-spacing:-.025em;font-weight:800;margin-top:6px}[dir=rtl] h1{letter-spacing:0;line-height:1.3}
+p.s{color:var(--mute);font-size:14px;line-height:1.5;margin-top:8px}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-top:14px;border:1px solid var(--line)}
+h3{font-size:15px;font-weight:800}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+label{font-size:11px;font-weight:700;color:var(--mute);display:block;margin-bottom:4px}
+input{width:100%;font:inherit;font-size:16px;font-weight:700;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;font:inherit;font-size:13px;font-weight:700;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.seg button.on{background:var(--or);color:#17296B;border-color:var(--or)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:var(--or);color:#17296B;border-color:var(--or)}}
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bd button{font:inherit;font-size:13px;font-weight:700;padding:11px 8px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.bd button.on{border-color:var(--or);background:var(--or);color:#17296B}.bd.off{opacity:.45;pointer-events:none}.tl div{cursor:pointer}
+.pp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.pp button{font:inherit;font-size:13px;font-weight:700;text-align:start;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}.pp button.on{border-color:var(--or);background:var(--or);color:#17296B}
+#cv{width:100%;border-radius:14px;background:var(--soft);display:block;touch-action:pan-y;cursor:grab;margin-top:10px}
+.hint{font-size:11px;color:var(--mute);text-align:center;margin-top:6px;line-height:1.4}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.st div{background:var(--soft);border-radius:12px;padding:10px}.st b{display:block;font-size:20px;letter-spacing:-.02em;font-weight:800}.st span{font-size:11px;color:var(--mute)}
+.note{font-size:11px;color:var(--mute);line-height:1.5;margin-top:10px}
+.warn{color:#C4400F;font-size:12px;font-weight:700;margin-top:8px;min-height:14px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--or);line-height:1}
+.row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;margin-top:12px;gap:10px}
+.tl div{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:6px}.tl em{font-style:normal;width:96px;color:var(--mute);flex:none}.tl i{display:block;flex:none;height:12px;border-radius:6px;background:var(--line);transition:width .5s}.tl .on i{background:var(--or)}.tl .on em{color:var(--or)}.tl span{margin-inline-start:auto}
+
+.dlw{text-align:right;margin-top:10px}a.dl{display:inline-flex;align-items:center;gap:5px;color:var(--or);font-size:13px;font-weight:700;text-decoration:none}a.dl span{text-decoration:underline;text-underline-offset:3px}a.dl small{color:var(--mute);font-size:11px;font-weight:600}
+.qs{position:fixed;top:0;right:0;bottom:0;left:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,12,40,.6)}.qs[hidden]{display:none}
+.qs .sh{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.qs h4{font-size:15px;font-weight:800;margin-bottom:4px}.qs .to{font-size:12px;color:var(--mute);margin-bottom:12px}
+.qs a,.qs button{display:block;width:100%;text-align:center;font:inherit;font-size:15px;font-weight:800;padding:14px;border-radius:14px;margin-top:8px;text-decoration:none;cursor:pointer}
+.qs .p{background:var(--or);color:#17296B;border:0}.qs .s{background:transparent;color:var(--ink);border:1px solid var(--line)}.qs .x{background:transparent;border:0;color:var(--mute);font-weight:700}
+.qs .ok{font-size:12px;color:var(--or);text-align:center;margin-top:8px;min-height:16px}
+a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(255,122,48,.25)}button{cursor:pointer}
+.nojs{background:#FF7A30;color:#17296B;font-weight:800;font-size:14px;line-height:1.5;padding:12px;border-radius:12px;margin-top:12px;text-align:center}
+select{width:100%;height:46px;font:inherit;font-size:16px;font-weight:700;padding:0 36px 0 10px;border-radius:10px;border:1px solid var(--line);background-color:var(--bg);color:var(--ink);-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FF7A30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;touch-action:manipulation}[dir=rtl] select{padding:0 10px 0 36px;background-position:left 12px center}select option{color:#17296B;background:#fff}
+a.cta{display:block;text-align:center;background:var(--or);color:#17296B;font-weight:800;font-size:16px;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
+.tl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tl span{margin-inline-start:0;padding:7px 11px;border-radius:20px;background:var(--soft);font-size:12px;font-weight:700;color:var(--mute)}.tl span.tier{background:var(--or);color:#17296B}.tl span{cursor:pointer}.tl.off span{opacity:.55;cursor:default}.g2{align-items:start}.g2 label,.g label{min-height:28px;display:flex;align-items:flex-end;line-height:1.25}.g2 input,.g input{height:46px}</style></head><body>
+<img class="logo lw" src="data:image/png;base64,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" alt="Zeed">
+<button id="lg">العربية</button>
+<noscript><div class="nojs" dir="rtl">افتح الصفحة في المتصفح (Safari أو Chrome) عشان الحاسبة تشتغل.<br><span dir="ltr">Open this page in Safari or Chrome to use the calculator.</span></div></noscript>
+<h1 data-i="h1" style="margin-top:18px">ZEED Cost Calculator</h1>
+<p class="s" data-i="sub">Enter your case, see how many fit on the truck, and get your price per case.</p>
+<div class="card"><h3 data-i="ct">Your case</h3>
+<div class="seg" id="tp"><button class="on" data-k="dry" data-i="dry">Ambient</button><button data-k="chilled" data-i="chilled">Chilled</button><button data-k="frozen" data-i="frozen">Frozen</button></div>
+<div class="g" style="margin-top:10px"><div><label data-i="L">Length (cm)</label><input id="l" type="number" inputmode="decimal" value="40"></div><div><label data-i="W">Width (cm)</label><input id="w" type="number" inputmode="decimal" value="30"></div><div><label data-i="H">Height (cm)</label><input id="h" type="number" inputmode="decimal" value="25"></div></div>
+<div class="g2"><div><label data-i="mo">Cases per month</label><select id="m" aria-label="Cases per month"></select></div><div><label data-i="val">Case value (EGP), optional</label><input id="v" type="number" inputmode="decimal" placeholder="600"></div></div>
+<div class="warn" id="wn"></div></div>
+<div class="card"><h3 data-i="tt">Inside the truck</h3><canvas id="cv"></canvas><div class="hint" data-i="hint">Drag to rotate · dababa box 210 × 170 × 170 cm, drawn to scale</div>
+</div>
+<div class="card"><h3 data-i="ctt">Your price</h3>
+<div class="row"><span data-i="pcs">Price per case</span></div><div class="big" id="pr">-</div>
+<div class="row"><span id="pv" style="color:var(--mute);font-weight:600"></span></div>
+<div class="eb" style="margin-top:18px" data-i="lad">Price by monthly volume</div><div class="tl" id="tl"></div><div class="note" id="nx"></div>
+<div class="note" data-i="disc">Indicative price per case. Your final quotation is confirmed by Zeed.</div>
+<a class="cta" id="wa" href="mailto:sales@zeedfleet.com?subject=Quotation%20request" data-i="cta">Send me this quotation</a></div>
+<div class="dlw"><a class="dl" id="bk" href="https://go.fliplink.me/view/B77F9071-C5FD-4363-819B-BCD9C63B73F3" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg><span data-i="dl">View our booklet</span></a></div>
+<div class="qs" id="qs" hidden><div class="sh" role="dialog" aria-modal="true" aria-labelledby="qsh"><h4 id="qsh" data-i="qt">Send your quotation with</h4><div class="to"><span dir="ltr">sales@zeedfleet.com</span></div>
+<a class="p" id="qg" data-i="qg">Gmail app</a><a class="s" id="qm" data-i="qm">Mail app</a><button class="s" id="qc" type="button" data-i="qc">Copy the details</button><div class="to" id="qhn" style="margin:10px 0 0;text-align:center" data-i="qh">No Gmail app? Choose Mail app or copy the details.</div><textarea id="qtx" readonly hidden rows="5" aria-label="Quotation details" style="width:100%;margin-top:10px;font:inherit;font-size:16px;line-height:1.4;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:none"></textarea><div class="ok" id="qok"></div><button class="x" id="qx" type="button" data-i="qx">Cancel</button></div></div>
+<script>
+(function(){
+/* Zeed cost calculator, Calculator tab (exact price, tier price not used). K = 3 x daily truck cost; truck data = dababa */
+var CFG={L:210,W:170,H:170,use:.8,fz:.76,pay:1000,cap:500,m2:2.5,K:{dry:5769.230769,frozen:7315.384615},floorDiv:2.5,
+ bands:[[0,1],[500,.9],[1000,.8],[1500,.7],[2500,.6],[5000,.5],[10000,.4]]};
+var I={eb:["Load & quote simulator","محاكي التحميل وعرض السعر"],h1:["ZEED Cost Calculator","حاسبة أسعار زييد"],sub:["Enter your case size and monthly volume to get your price per case.","ادخل مقاس الكرتونة وكمية الشهر واعرف سعر الكرتونة."],pq:["What slows your product down?","إيه اللي بيعطّل منتجك؟"],p1:["Too many small drops","توصيلات صغيرة كتير"],p2:["Trucks stuck on short runs","شاحنات عالقة في مشاوير قصيرة"],p3:["No proof of delivery","مفيش إثبات تسليم"],p4:["Missing from shelves","منتجك مش موجود على الرفوف"],ph:["Tap all that apply, then enter your case below.","اختار كل اللي ينطبق، وبعدها ادخل بيانات الكرتونة تحت."],ct:["Your case","الكرتونة بتاعتك"],dry:["Ambient","جاف"],chilled:["Chilled","مبرّد"],frozen:["Frozen","مجمّد"],L:["Length (cm)","الطول (سم)"],W:["Width (cm)","العرض (سم)"],H:["Height (cm)","الارتفاع (سم)"],kg:["Case weight (kg)","وزن الكرتونة (كجم)"],mo:["Cases per month","كراتين في الشهر"],val:["Case value (EGP), optional","قيمة الكرتونة (ج.م)، اختياري"],tt:["Inside the truck","جوّه الشاحنة"],hint:["Drag to rotate · dababa box 210 × 170 × 170 cm, drawn to scale","اسحب للتدوير · صندوق الدبابة 210 × 170 × 170 سم، بالمقياس"],s1:["cases per dababa","كرتونة في الدبابة"],s2:["of the box used","من الصندوق مستخدم"],s3:["what limits it","إيه اللي بيحدّها"],ctt:["Your price","سعرك"],pcs:["Price per case","سعر الكرتونة"],bill:["Monthly bill range","نطاق الفاتورة الشهرية"],lad:["Volume tiers (cases per month)","شرائح الكمية (كراتين في الشهر)"],disc:["Indicative price per case. Your final quotation is confirmed by Zeed.","السعر استرشادي للكرتونة. عرض السعر النهائي بيتأكد من زييد."],cta:["Send me this quotation","ابعتلي عرض السعر ده"],dl:["View our booklet","تصفّح كتيّب زييد"],qt:["Send your quotation with","ابعت عرض السعر عن طريق"],qg:["Gmail app","تطبيق Gmail"],qm:["Mail app","تطبيق البريد"],qc:["Copy the details","انسخ التفاصيل"],qh:["No Gmail app? Choose Mail app or copy the details.","مش عندك تطبيق Gmail؟ اختار تطبيق البريد أو انسخ التفاصيل."],qx:["Cancel","إلغاء"]};
+var ANS=[["No minimum per drop. You pay per case, at a price set by case size.","مفيش حد أدنى للتوصيلة. بتدفع بالكرتونة بسعر حسب المقاس."],["Leave retail, hospitality and online to Zeed, and keep your trucks for other channels or governorates.","سيب لنا التجزئة والضيافة والأونلاين، واحتفظ بشاحناتك لقنوات أو محافظات تانية."],["A scanned photo of every order is sent the moment it lands.","صورة مسح لكل أوردر بتتبعت لحظة وصوله."],["One consolidated delivery per branch, every day, across Greater Cairo.","توصيلة واحدة مجمّعة لكل فرع، كل يوم، في القاهرة الكبرى."]];
+var BLb=[["Under 500","أقل من 500"],["500–999","500–999"],["1,000–1,499","1,000–1,499"],["1,500–2,499","1,500–2,499"],["2,500–4,999","2,500–4,999"],["5,000–9,999","5,000–9,999"],["10,000+","10,000 فأكتر"]],band=4;
+var $=function(i){return document.getElementById(i)},AR=false,temp="dry",pi=-1,pain="",ok=true,last=null;
+var T=function(a,b){return AR?b:a};function pack(a,b,c){var P=[[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]],r={n:0};P.forEach(function(p){var nx=Math.floor(CFG.L/p[0]),nz=Math.floor(CFG.W/p[1]),ny=Math.floor(CFG.H/p[2]),n=nx*nz*ny;if(n>r.n)r={n:n,dx:p[0],dz:p[1],dy:p[2],nx:nx,nz:nz,ny:ny}});return r}
+function calc(fz,l,w,h,kg,mo){var vol=l*w*h,use=CFG.L*CFG.W*CFG.H*CFG.use*(fz?CFG.fz:1),bv=Math.floor(use/vol),bw=kg>0?Math.floor(CFG.pay/kg):bv,cap=fz?CFG.cap*CFG.fz:CFG.cap,n=Math.min(bv,bw,cap),lim=n===cap?"cap":(kg>0&&n===bw&&bw<bv?"wt":"vol");
+ var o=n>0?CFG.K[fz?"frozen":"dry"]/n:0,f=1;if(!fz)CFG.bands.forEach(function(b){if(mo>=b[0])f=b[1]});
+ var price=Math.max(o*f,o/CFG.floorDiv);return{n:n,lim:lim,o:o,f:f,price:price,n25:Math.min(Math.floor(use*CFG.m2/vol),kg>0?Math.floor(CFG.pay*CFG.m2/kg):1e9,Math.floor(cap*CFG.m2)),fz:fz}}
+function ladder(r){return CFG.bands.map(function(b){return r.fz?r.o:Math.max(r.o*b[1],r.o/CFG.floorDiv)})}
+var V={a:-.7,auto:true,cases:[],dirty:true,on:true,vis:true,out:true,drag:false,ud:0},CAM=[0,2.4,6.6],TG=.95,LT=(function(){var l=Math.hypot(3,6,5);return[3/l,6/l,5/l]})();
+var PAL=[[255,122,48],[255,140,74],[238,106,38]],NAVY=[23,41,107],GLASS=[250,245,238],TYRE=[34,44,85],EDGE="#6C79B8";
+var RAF=window.requestAnimationFrame||function(f){return setTimeout(f,16)},NOW=function(){return window.performance&&performance.now?performance.now():Date.now()};
+function init(){var cv=$("cv"),ctx=cv.getContext&&cv.getContext("2d");if(!ctx)throw 0;V.ctx=ctx;
+ /* Drag to rotate. Only a sideways drag stops the spin (a finger scrolling the page over the truck does not); the spin resumes 4 s after letting go. */
+ var lx=0,mv=false,down=function(x){V.drag=true;lx=x;mv=false},up=function(){if(V.drag){V.drag=false;V.ud=NOW()}},
+ move=function(x){if(!V.drag)return;var dx=x-lx;if(!mv&&Math.abs(dx)<4)return;mv=true;V.auto=false;V.a+=dx*.01;lx=x;V.ud=NOW();V.dirty=true};
+ if(window.PointerEvent){cv.addEventListener("pointerdown",function(e){down(e.clientX)});addEventListener("pointermove",function(e){move(e.clientX)});addEventListener("pointerup",up);addEventListener("pointercancel",up)}
+ else{cv.addEventListener("touchstart",function(e){down(e.touches[0].clientX)},{passive:true});cv.addEventListener("touchmove",function(e){move(e.touches[0].clientX)},{passive:true});cv.addEventListener("touchend",up);cv.addEventListener("touchcancel",up);cv.addEventListener("mousedown",function(e){down(e.clientX)});addEventListener("mousemove",function(e){move(e.clientX)});addEventListener("mouseup",up)}
+ /* Resize the drawing only when its width really changes (a phone toolbar hiding or showing used to wipe it), and redraw straight away. */
+ function rs(){var w=Math.max(200,cv.parentNode.clientWidth-28),h=Math.round(w*.62),d=Math.min(window.devicePixelRatio||1,2);if(w===V.w&&h===V.h&&d===V.d)return;
+  cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.height=h+"px";V.w=w;V.h=h;V.d=d;paint()}
+ function wake(){rs();paint()}
+ rs();addEventListener("resize",rs);addEventListener("orientationchange",function(){setTimeout(rs,300)});if(window.ResizeObserver)new ResizeObserver(function(){RAF(rs)}).observe(cv.parentNode);
+ /* Phones can wipe the drawing while the visitor is in Gmail or the booklet: redraw when they come back. */
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)wake()});addEventListener("pageshow",wake);addEventListener("focus",wake);cv.addEventListener("contextrestored",wake);
+ /* Play the loading animation when the truck is on screen, and again each time it scrolls back into view. */
+ if(window.IntersectionObserver){V.on=V.vis=false;new IntersectionObserver(function(es){var e=es[es.length-1],r=e.isIntersecting?e.intersectionRatio:0;V.on=r>0;if(!V.on)V.out=true;
+  if(r>=.3&&!V.vis){if(V.out)replay();V.out=false}V.vis=r>=.3;if(V.on)V.dirty=true},{threshold:[0,.3,.6]}).observe(cv)}
+ var LT0=-1e9;(function loop(){RAF(loop);var ts=NOW(),dt=ts-LT0;if(document.hidden||!V.on||dt<25)return;LT0=ts;dt=Math.min(dt,100);
+  if(!V.auto&&!V.drag&&ts-V.ud>4000)V.auto=true;if(V.auto){V.a+=.00021*dt;V.dirty=true}
+  if(V.vis&&V.p&&V.cnt!==V.tgt){var df=V.tgt-V.cnt;V.cnt+=df>0?Math.max(1,Math.ceil(df/10)):Math.min(-1,Math.floor(df/10));loadMesh(V.p,V.cnt)}
+  if(V.dirty)paint()})()}
+function paint(){if(!V.ctx)return;V.dirty=false;try{draw()}catch(e){}}
+function replay(){if(V.p){V.cnt=0;loadMesh(V.p,0)}}
+function hsl(h,S,l){function f(n){var k=(n+h*12)%12,a=S*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))}return[f(0),f(8),f(4)]}
+function mul(c){return[c[0]*255/255|0,c[1]*122/255|0,c[2]*48/255|0]}
+function setFill(p,n){var k=[p.dx,p.dy,p.dz,p.nx,p.ny,p.nz].join();if(k!==V.pk){V.pk=k;V.p=p;replay()}V.tgt=n}
+function loadMesh(p,n){var L=CFG.L/100,W=CFG.W/100,sx=p.dx/100,sz=p.dz/100,sy=p.dy/100,occ={},list=[],i=0;
+ for(var ix=0;ix<p.nx&&i<n;ix++)for(var iz=0;iz<p.nz&&i<n;iz++)for(var iy=0;iy<p.ny&&i<n;iy++){occ[ix+","+iy+","+iz]=1;list.push([ix,iy,iz]);i++}
+ V.cases=list.map(function(c){var ix=c[0],iy=c[1],iz=c[2],h=function(a,b,d){return occ[(ix+a)+","+(iy+b)+","+(iz+d)]?1:0};
+  return{c:[L/2-(ix+.5)*sx,.4+(iy+.5)*sy,-W/2+(iz+.5)*sz],s:[sx*.95,sy*.95,sz*.95],col:mul(hsl(.07+.006*((ix+iy)%3),1,.55+.03*(iy%2))),skip:[h(-1,0,0),h(1,0,0),h(0,1,0),h(0,-1,0),h(0,0,1),h(0,0,-1)]}});
+ V.dirty=true}
+function draw(){var ctx=V.ctx,d=V.d,Wd=V.w,Hd=V.h,ca=Math.cos(V.a),sa=Math.sin(V.a),t=Math.atan2(CAM[1]-TG,CAM[2]),ct=Math.cos(t),st=Math.sin(t),F=(Hd/2)/Math.tan(18*Math.PI/180),items=[];
+ function rot(p){return[p[0]*ca+p[2]*sa,p[1],-p[0]*sa+p[2]*ca]}
+ function proj(r){var dx=r[0]-CAM[0],dy=r[1]-CAM[1],dz=r[2]-CAM[2],cy=dy*ct-dz*st,cz=-dy*st-dz*ct;return[Wd/2+dx*F/cz,Hd/2-cy*F/cz,cz]}
+ function face(pts,nrm,col,a){var r=pts.map(rot),n=rot(nrm),c=[0,0,0];r.forEach(function(q){c[0]+=q[0]/r.length;c[1]+=q[1]/r.length;c[2]+=q[2]/r.length});
+  if(n[0]*(CAM[0]-c[0])+n[1]*(CAM[1]-c[1])+n[2]*(CAM[2]-c[2])<=0)return;
+  var k=a===-1?1:.75+.7*Math.max(0,n[0]*LT[0]+n[1]*LT[1]+n[2]*LT[2]);if(a===-1)a=1;var pp=r.map(proj),z=0;pp.forEach(function(q){z+=q[2]});
+  items.push({p:pp,o:V.cs,z:z/pp.length,f:"rgba("+Math.min(255,col[0]*k|0)+","+Math.min(255,col[1]*k|0)+","+Math.min(255,col[2]*k|0)+","+(a||1)+")"})}
+ function box(c,s,col,skip,al){var x0=c[0]-s[0]/2,x1=c[0]+s[0]/2,y0=c[1]-s[1]/2,y1=c[1]+s[1]/2,z0=c[2]-s[2]/2,z1=c[2]+s[2]/2;skip=skip||[];
+  if(!skip[0])face([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],col,al);
+  if(!skip[1])face([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],[-1,0,0],col,al);
+  if(!skip[2])face([[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]],[0,1,0],col,al);
+  if(!skip[3])face([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[0,-1,0],col,al);
+  if(!skip[4])face([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1],col,al);
+  if(!skip[5])face([[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]],[0,0,-1],col,al)}
+ var L=CFG.L/100,W=CFG.W/100,H=CFG.H/100,y0=.4;
+ box([.6,y0-.05,0],[L+1.2,.1,W*.9],NAVY);var n0=items.length;box([L/2+.6,y0+.675,0],[1.1,1.35,W],NAVY);box([L/2+1.16,y0+.95,0],[.05,.55,W*.8],GLASS,null,-1);
+ [-.9,.55,1.9].forEach(function(x){[-W/2+.1,W/2-.1].forEach(function(z){var N=20,R=.38,cy=.38;[1,-1].forEach(function(sg){var pts=[];for(var i=0;i<N;i++){var an=i/N*Math.PI*2;pts.push([x+Math.cos(an)*R,cy+Math.sin(an)*R,z+sg*.14])}if(sg<0)pts.reverse();face(pts,[0,0,sg],TYRE)});
+  for(var i=0;i<N;i++){var a0=i/N*Math.PI*2,a1=(i+1)/N*Math.PI*2,am=(a0+a1)/2;face([[x+Math.cos(a0)*R,cy+Math.sin(a0)*R,z-.14],[x+Math.cos(a1)*R,cy+Math.sin(a1)*R,z-.14],[x+Math.cos(a1)*R,cy+Math.sin(a1)*R,z+.14],[x+Math.cos(a0)*R,cy+Math.sin(a0)*R,z+.14]],[Math.cos(am),Math.sin(am),0],TYRE)}})});
+ V.cs=1;V.cases.forEach(function(b){box(b.c,b.s,b.col,b.skip)});V.cs=0;
+ box([0,y0+H/2,0],[L,H,W],[139,147,184],null,.07);
+ var X=[-L/2,L/2],Y=[y0,y0+H],Z=[-W/2,W/2],E=[];
+ [0,1].forEach(function(i){[0,1].forEach(function(j){E.push([[X[0],Y[i],Z[j]],[X[1],Y[i],Z[j]]],[[X[i],Y[0],Z[j]],[X[i],Y[1],Z[j]]],[[X[i],Y[j],Z[0]],[X[i],Y[j],Z[1]]])})});
+ E.forEach(function(e){var a=proj(rot(e[0])),b=proj(rot(e[1]));items.push({l:[a,b],z:(a[2]+b[2])/2})});
+ var base=items.slice(0,n0).sort(function(a,b){return b.z-a.z});items=base.concat(items.slice(n0).sort(function(a,b){return b.z-a.z}));
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,Wd,Hd);ctx.lineJoin="round";
+ items.forEach(function(it){ctx.beginPath();if(it.l){ctx.moveTo(it.l[0][0],it.l[0][1]);ctx.lineTo(it.l[1][0],it.l[1][1]);ctx.strokeStyle=EDGE;ctx.lineWidth=1;ctx.stroke();return}
+  it.p.forEach(function(q,i){i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=it.f;ctx.fill();ctx.strokeStyle=it.o?"rgba(255,175,130,.55)":it.f;ctx.lineWidth=it.o?.6:.5;ctx.stroke()})}
+var fmt=function(x,d){return (+x).toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})+T(" EGP"," ج.م")};
+function upd(){
+ var l=+$("l").value,w=+$("w").value,h=+$("h").value,kg=0,mi=Math.min(CFG.bands.length-1,Math.max(0,+$("m").value||0)),mo=CFG.bands[mi][0],v=+$("v").value||0,wn="";
+ if(!(l>0&&w>0&&h>0))wn=T("Enter the case size in cm.","ادخل مقاس الكرتونة بالسنتيمتر.");
+ var fz=temp!=="dry",r=null,p=null;
+ if(!wn){r=calc(fz,l,w,h,kg,mo);p=pack(l,w,h);if(r.n<1)wn=T("This case is larger than our dababa. Message us for a custom option.","الكرتونة دي أكبر من الدبابة. كلّمنا لحل مخصص.")}
+ $("wn").textContent=wn;last=null;if(wn){EM=null;setMail();return}last={r:r};
+ var ti=0;CFG.bands.forEach(function(b,i){if(mo>=b[0])ti=i});
+ var drawn=Math.min(r.n,p.n,3000);setFill(p,Math.max(1,Math.round(drawn*(ti+1)/CFG.bands.length)));
+ $("pr").textContent=fmt(r.price,2);
+ $("pv").textContent=v>0?T("That is "+(r.price/v*100).toFixed(1)+"% of your case value","ده "+(r.price/v*100).toFixed(1)+"% من قيمة الكرتونة"):"";
+ var cur=fz?-1:ti;
+ /* highlight only the visitor's tier; tapping a tier picks it. Chilled/frozen have one rate, so no tier is highlighted. */
+ $("tl").innerHTML=CFG.bands.map(function(b,i){return '<span'+(i===cur?' class="tier"':'')+' data-b="'+i+'" dir="auto">'+BLb[i][AR?1:0]+'</span>'}).join("");$("tl").classList.toggle("off",fz);
+ $("nx").textContent=fz?T("Chilled and frozen cases are priced at one rate, with no volume tiers.","الكراتين المبرّدة والمجمّدة بسعر واحد، من غير شرائح كمية."):T("Smart tier pricing, determined by your monthly volume.","تسعير ذكي بالشرائح، بيتحدد حسب حجمك الشهري.");
+ var tn={dry:"Ambient",chilled:"Chilled",frozen:"Frozen"}[temp];
+ EM={to:"sales@zeedfleet.com",su:"Quotation request",body:"Hi Zeed, I’d like a quotation: "+tn+" case "+l+"×"+w+"×"+h+" cm"+(", "+BLb[mi][0]+" cases a month")+"."+" Estimate: "+Math.round(r.price*100)/100+" EGP per case."};setMail()}
+/* Email links. Every app link is opened by a direct tap (iOS only lets a tap open another app).
+   When the page runs inside a frame (e.g. the claude.ai artifact link), links open in a new tab so they escape the frame. */
+function setMail(){var to="sales@zeedfleet.com",su=encodeURIComponent(EM?EM.su:"Quotation request"),bd=EM?"&body="+encodeURIComponent(EM.body):"",qq="subject="+su+bd,wa=$("wa"),
+ tg=function(a,on){if(on)a.target="_blank";else a.removeAttribute("target")};
+ $("qg").href="googlegmail:///co?to="+to+"&"+qq;$("qm").href="mailto:"+to+"?"+qq;tg($("qg"),FR);tg($("qm"),FR);
+ /* the Gmail app link only exists on iPhone/iPad; on Android, Mail app offers Gmail itself */
+ $("qg").style.display=IOS?"":"none";$("qhn").style.display=IOS?"":"none";
+ if(MOB){wa.href="mailto:"+to+"?"+qq;tg(wa,FR)}else{wa.href="https://mail.google.com/mail/?view=cm&fs=1&to="+to+"&su="+su+bd;tg(wa,true)}}
+function applyLang(){document.documentElement.dir=AR?"rtl":"ltr";document.documentElement.lang=AR?"ar":"en";
+ Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){var t=I[e.getAttribute("data-i")];if(t)e.textContent=AR?t[1]:t[0]});
+ var ms=$("m"),sv=ms.value||"0";ms.innerHTML=BLb.map(function(b,i){var t=b[AR?1:0];if(AR&&/^[0-9]/.test(t))t="\u200E"+t+"\u200E";return "<option value=\""+i+"\">"+t+"</option>"}).join("");ms.value=sv;$("lg").textContent=AR?"English":"العربية";upd()}
+["l","w","h","m","v"].forEach(function(i){$(i).addEventListener("input",upd)});$("m").addEventListener("change",upd);
+$("tl").addEventListener("click",function(e){var s=e.target.closest?e.target.closest("span[data-b]"):null;if(!s||temp!=="dry")return;$("m").value=s.getAttribute("data-b");upd()});
+var EM=null,UA=navigator.userAgent,MOB=/Android|iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+var IOS=/iPhone|iPad|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+var FR=(function(){try{return window.self!==window.top}catch(x){return true}})();
+function qsShow(v){$("qs").hidden=!v;$("qok").textContent="";$("qtx").hidden=true}
+/* iPhone/iPad, and any phone when the page sits inside a viewer frame (where mail apps often can't open):
+   the button opens the choice sheet, so Copy the details is always one tap away. */
+$("wa").addEventListener("click",function(e){if((IOS||(FR&&MOB))&&EM){e.preventDefault();qsShow(true)}});
+$("qx").addEventListener("click",function(){qsShow(false)});$("qs").addEventListener("click",function(e){if(e.target===this)qsShow(false)});
+$("qg").addEventListener("click",function(){setTimeout(function(){qsShow(false)},400)});$("qm").addEventListener("click",function(){setTimeout(function(){qsShow(false)},400)});
+/* Copy the details: both copy methods run inside the tap (phones refuse a copy that happens later).
+   If neither works, the details appear selected in a box so the visitor can press and hold to copy. */
+$("qc").addEventListener("click",function(){if(!EM)return;var t="To: "+EM.to+"\nSubject: "+EM.su+"\n\n"+EM.body,c=false,said=false,
+ done=function(){if(said)return;said=true;$("qtx").hidden=true;$("qok").textContent=T("Copied. Paste it in an email to sales@zeedfleet.com","اتنسخ. الصقه في إيميل لـ sales@zeedfleet.com")},
+ manual=function(){if(said)return;said=true;var x=$("qtx");x.value=t;x.hidden=false;try{x.focus();x.select();x.setSelectionRange(0,t.length)}catch(e){}$("qok").textContent=T("Press and hold the text, then tap Copy.","دوس مطوّل على النص واختار نسخ.")};
+ var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:absolute;left:-9999px;top:"+(window.pageYOffset||document.documentElement.scrollTop||0)+"px;font-size:16px;border:0;padding:0;margin:0";
+ document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);try{c=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);try{getSelection().removeAllRanges()}catch(e){}
+ var api=navigator.clipboard&&navigator.clipboard.writeText;
+ if(api){try{navigator.clipboard.writeText(t).then(done,function(){c?done():manual()})}catch(e){c?done():manual()}}else{c?done():manual()}});
+
+Array.prototype.forEach.call($("tp").children,function(b){b.addEventListener("click",function(){Array.prototype.forEach.call($("tp").children,function(x){x.classList.remove("on")});b.classList.add("on");temp=b.getAttribute("data-k");replay();upd()})});
+$("lg").addEventListener("click",function(){AR=!AR;applyLang()});
+/* If the phone can't give a drawing surface yet (low memory), try again a few times before hiding the truck. */
+(function start(n){try{init();ok=true;$("cv").style.display=""}catch(e){ok=false;$("cv").style.display="none";if(n>0)setTimeout(function(){start(n-1)},800)}})(3);
+window.__truck=function(){return{shown:V.cnt,target:V.tgt,spinning:V.auto,onScreen:V.vis}};
+window.__calc=calc;AR=/^ar/i.test(navigator.language||"");applyLang();
+})();
+</script></body></html>
